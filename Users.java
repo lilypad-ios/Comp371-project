@@ -1,40 +1,56 @@
 
 
 public final class Users {
-	private final int user_id;
-	
-	private final enum UserRole = {
+	public final int userId;
+	public final String userName;
+	public final UserRole userRole;
+	public enum UserRole {
 		STUDENT,
 		STAFF,
 		BOOKING_AGENT
 	};
-	private final String user_name;
 
 	
-	public Users(String user_id, String user_role, String user_name) {
-		if (user_id == null || user_id.isBlank()) {
-			throw new IllegalArguementException("User ID is required.");
-		}
-		if (user_role == null || user_role.isBlank()) {
-			throw new IllegalArguementException("User role is required.");
-		}
-		if (user_name == null || user_name.isBlank()) {
-			throw new IllegalArguementException("User name is required.");
-		}
-		this.user_id = user_id;
-		this.user_role = user_role;
-		this.user_name = user_name;
+	public Users(int userId, UserRole userRole, String userName) {
+//		if (userId == null || userId.isBlank()) {
+//			throw new IllegalArgumentException("User ID is required.");
+//		}
+//		if (userRole == null || userRole.isBlank()) {
+//			throw new IllegalArgumentException("User role is required.");
+//		}
+//		if (user_name == null || user_name.isBlank()) {
+//			throw new IllegalArgumentException("User name is required.");
+//		}
+		this.userId = userId;
+		this.userRole = userRole;
+		this.userName = userName;
 	}
 	
 	public int getUserId() {
-		return user_id;
+		return userId;
 	}
-	public String getUserRole() {
-		return user_role;
+	public UserRole getUserRole() {
+		return userRole;
 	}
 	public String getUserName() {
-		return user_name;
+		return userName;
 	}
+	
+	
+//	@Override
+//	public String toString() {
+//		
+//	}
+	
+	
+	
+	
 
 }
+
+
+
+
+
+
 
