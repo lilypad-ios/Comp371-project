@@ -2,45 +2,65 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 public final class Timeslot {
-	private final int timeslot_id;
-	private final int room_id;
+	private final int timeslotId; //Timeslot timeslot ??
+	private int roomId;
 //	private final String building_id;
-	private final LocalDateTime start_date;
-	private final LocalDateTime end_date;
-	private final boolean status;
+//	private boolean status;
+	private LocalDateTime startDate;
+	private LocalDateTime endDate;
 	
 	
-	public Timeslot(LocalDateTime start_date, LocalDateTime end_date) {
-		this.start_date = Objects.requireNonNull(start_date,"Start time is required.");
-		this.end_date = Objects.requireNonNull(end_date,"End time is required.");
+	
+	
+	public Timeslot(int timeslotId, int roomId, boolean status, LocalDateTime startDate, LocalDateTime endDate) {
+		this.timeslotId = timeslotId;
+		this.roomId = roomId;
+		this.startDate = Objects.requireNonNull(startDate,"Start time is required.");
+		this.endDate = Objects.requireNonNull(endDate,"End time is required.");
 		
-		if(!end_date.isAfter(start_date)) {
-			throw new IllegalArguementException("End time must be after start time.");
+		if(!endDate.isAfter(startDate)) {
+			throw new IllegalArgumentException("End time must be after start time.");
 		}
 	}
-	public boolean overlaps(Timeslot other) {
-		Objects.requireNonNull(other,"Other period is required.");
-		return start_date.isBefore(other.end_date) && other.start_date.isBefore(end_date);
+	public boolean checkOverlap(Timeslot otherTimeslot) {
+		Objects.requireNonNull(otherTimeslot,"Other period is required.");
+		return startDate.isBefore(otherTimeslot.endDate) && otherTimeslot.startDate.isBefore(endDate);
 	}
+
 	
-	public boolean isAvailable() {
-		return status;
-	}
-	public int getTimeslotId() {
-		return timeslot_id;
+	
+	
+//	public boolean isAvailable() {
+//		return status;
+//	}
+	public int getTimeslot() {
+		return timeslotId;
 	}
 	public int getRoomId() {
-		return room_id;
+		return roomId;
 	}
 //	public String getBuildingId() {
 //		return building_id;
 //	}
 	public LocalDateTime getStartDate() {
-		return start_date;
+		return startDate;
 	}
 	public LocalDateTime getEndDate() {
-		return end_date;
+		return endDate;
 	}
+
+	
+//	@Override
+//	public String toString() {
+//		
+//	}
 	
 
 }
+
+
+
+
+
+
+
