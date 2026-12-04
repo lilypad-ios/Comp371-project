@@ -37,6 +37,17 @@ public final class Users {
 	}
 	
 	
+	
+	public boolean isStudent() {
+		return userRole == UserRole.STUDENT;
+	}
+	public boolean isStaff() {
+		return userRole == UserRole.STAFF;
+	}
+	public boolean isBookingAgent() {
+		return userRole == UserRole.BOOKING_AGENT;
+	}
+	
 //	@Override
 //	public String toString() {
 //		
